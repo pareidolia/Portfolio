@@ -1,464 +1,494 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="src/css/style.css">
-    <title>Nazrati Marwan - BTS SIO SLAM</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>virrae — Développeur Junior & Concepteur Développeur d'Applications</title>
+  <meta name="description" content="Portfolio de virrae — Développeur Web & Applications en Bachelor Concepteur Développeur d'Applications (CDA) au CESI. Spécialisé en C# / .NET / Blazor, Full-Stack Web et PostgreSQL." />
+  <meta name="author" content="virrae" />
+  <meta property="og:title" content="virrae — Développeur Web & Applications (CDA)" />
+  <meta property="og:description" content="Étudiant en Bachelor Concepteur Développeur d'Applications au CESI, en recherche d'alternance immédiate. Découvrez mes projets, compétences et expériences." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pareidolia.github.io/Portfolio/" />
+  <!-- TODO: Ajouter un fichier favicon.ico ou favicon.png dans assets/ et décommenter la ligne ci-dessous -->
+  <!-- <link rel="icon" type="image/png" href="assets/favicon.png" /> -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/devicon.min.css" />
+  <link rel="stylesheet" href="src/css/style.css" />
 </head>
 <body>
-    <nav class="navbar">
-        <div class="nav-content">
-            <a href="#home" class="logo">Nazrati Marwan</a>
-            <ul class="nav-links">
-                <li><a href="#home">Accueil</a></li>
-                <li><a href="#cv">CV</a></li>
-                <li><a href="#projects">Projets</a></li>
-                <li><a href="#tableau">Tableau synthétique</a></li>
-                <li><a href="#veille">Veille Technologique</a></li>
-                <li><a href="#epreuve">Epreuves</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
+
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <a href="#hero" class="nav-logo">virrae</a>
+    <div class="nav-links" id="nav-links">
+      <a href="#about">Domaines</a>
+      <a href="#skills">Compétences</a>
+      <a href="#projects">Projets</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Ouvrir le menu de navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <canvas id="particles-canvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      Disponible pour des collaborations
+    </div>
+    <h1>Bonjour, je suis <span class="gradient-text">virrae</span></h1>
+    <div class="hero-typing">
+      <span id="typing-text"></span><span class="cursor"></span>
+    </div>
+    <p class="hero-desc">
+      Étudiant en Bachelor Concepteur Développeur d'Applications (CDA) au CESI, passionné par l'informatique et le développement d'applications.
+    </p>
+    <div class="hero-buttons">
+      <a href="#projects" class="btn btn-primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        Voir mes projets
+      </a>
+      <a href="#contact" class="btn btn-outline">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        Me contacter
+      </a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <div class="mouse"><div class="wheel"></div></div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="container">
+    <h2 class="section-title reveal"><span class="gradient-text">Ce que je fais</span></h2>
+    <p class="section-subtitle reveal">Conception d'applications métier, développement Full-Stack et modélisation de bases de données.</p>
+    <div class="about-grid">
+      <div class="about-card reveal">
+        <div class="about-card-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyan)" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
         </div>
-    </nav>
-
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <h1>Nazrati Marwan</h1>
-            <p class="subtitle">Étudiant en BTS SIO SLAM</p>
-            <p class="description">Passionné par le développement d'applications et solutions logicielles. Spécialisé en développement frontend/backend et administration système.</p>
-            <div class="cta-buttons">
-                <a href="#projects" class="btn btn-primary">Voir mes projets</a>
-                <a href="#contact" class="btn btn-secondary">Me contacter</a>
-            </div>
+        <h3>Développement &amp; Applications</h3>
+        <p>Conception et développement d'applications web, développement backend en C# / .NET / Blazor et intégration de modules applicatifs métier.</p>
+      </div>
+      <div class="about-card reveal">
+        <div class="about-card-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent-purple)" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
         </div>
-        <div class="scroll-indicator">
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M12 5v14M19 12l-7 7-7-7"/>
-            </svg>
+        <h3>Web &amp; Frameworks</h3>
+        <p>Développement Full-Stack HTML / CSS / JavaScript / TypeScript / Blazor / Laravel et conception d'applications structurées selon une architecture MVC.</p>
+      </div>
+      <div class="about-card reveal">
+        <div class="about-card-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent-pink)" stroke-width="2"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/><line x1="12" y1="22" x2="12" y2="15.5"/><polyline points="22 8.5 12 15.5 2 8.5"/></svg>
         </div>
-    </section>
-
-    <section id="cv">
-        <h2 class="section-title">Mon CV</h2>
-        
-        <div class="cv-container">
-            <!-- En-tête CV -->
-            <div class="cv-header">
-                <div class="cv-title-section">
-                    <p class="cv-job-title">Développeur Junior</p>
-                    <p class="cv-tagline">Passionné par l'informatique et le développement, je suis constamment en quête de nouveaux défis et d'opportunités pour développer mes compétences dans ce domaine en perpétuelle évolution et m'ouvrir au monde.</p>
-                </div>
-                
-                <div class="cv-contact-info">
-                    <div class="contact-item">
-                        <span class="icon">📱</span>
-                        <span>+33 7 60 18 76 56</span>
-                    </div>
-                    <div class="contact-item">
-                        <span class="icon">✉️</span>
-                        <span>marwan67bg@gmail.com</span>
-                    </div>
-                    <div class="contact-item">
-                        <span class="icon">📍</span>
-                        <span>5 rue de Neuchâtel, 67000 Strasbourg</span>
-                    </div>
-                    <div class="contact-item">
-                        <span class="icon">🔗</span>
-                        <a href="https://github.com/pareidolia" target="_blank">github.com/pareidolia</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Contenu principal CV -->
-            <div class="cv-content">
-                <!-- Colonne Gauche -->
-                <div class="cv-left-column">
-                    
-                    <!-- Formation -->
-                    <div class="cv-section">
-                        <h3 class="cv-section-title">📚 Formation</h3>
-                        
-                        <div class="cv-item">
-                            <div class="cv-item-header">
-                                <h4>BTS SIO SLAM</h4>
-                                <span class="cv-date">2024 - 2026</span>
-                            </div>
-                            <p class="cv-location">Lycée Camille Sée - Colmar</p>
-                            <p class="cv-details">Deuxième année en cours</p>
-                        </div>
-
-                        <div class="cv-item">
-                            <div class="cv-item-header">
-                                <h4>Licence 1 Mathématiques et Informatique</h4>
-                                <span class="cv-date">2022 - 2023</span>
-                            </div>
-                            <p class="cv-location">UNISTRA UFR - Strasbourg</p>
-                        </div>
-
-                        <div class="cv-item">
-                            <div class="cv-item-header">
-                                <h4>Baccalauréat mention Assez Bien</h4>
-                                <span class="cv-date">2021 - 2022</span>
-                            </div>
-                            <p class="cv-location">Lycée Edgar Quinet - Bourg-En-Bresse</p>
-                            <p class="cv-details">Spécialités : AMC, SES, Mathématiques<br>Option : Mathématiques expertes</p>
-                        </div>
-                    </div>
-
-                    <!-- Expériences -->
-                    <!-- Expériences -->
-                    <div class="cv-section">
-                        <h3 class="cv-section-title">💼 Expériences Professionnelles</h3>
-                        
-                        <div class="cv-item">
-                            <div class="cv-item-header">
-                                <h4>Stage Développeur - BailManager</h4>
-                                <span class="cv-date">2ème Année (2026)</span>
-                            </div>
-                            <p class="cv-location">Alchiweb - Ingersheim</p>
-                            <p class="cv-details">Conception et intégration de modules de gestion immobilière avec Angular et Blazor, prototypage et expérimentation de LLM locaux.</p>
-                        </div>
-
-                        <div class="cv-item">   
-                            <div class="cv-item-header">
-                                <h4>Stage Développeur - WikiBalatro</h4>
-                                <span class="cv-date">1ère Année (2025)</span>
-                            </div>
-                            <p class="cv-location">Alchiweb - Ingersheim</p>
-                            <p class="cv-details">Développement d'une application web d'encyclopédie interactive. Modélisation de la base de données PostgreSQL et implémentation du backend en C# / Blazor.</p>
-                        </div>
-
-                        <div class="cv-item">
-                            <div class="cv-item-header">
-                                <h4>Préparateur de commandes</h4>
-                                <span class="cv-date">Nov 2023 - Fév 2024</span>
-                            </div>
-                            <p class="cv-location">Zalando - Lahr</p>
-                        </div>
-
-                        <div class="cv-item">
-                            <div class="cv-item-header">
-                                <h4>Vendeur à domicile</h4>
-                                <span class="cv-date">Juillet - Août 2023</span>
-                            </div>
-                            <p class="cv-location">ASAP - Strasbourg</p>
-                        </div>
-
-                        <div class="cv-item">
-                            <div class="cv-item-header">
-                                <h4>Vendeur High-Tech</h4>
-                                <span class="cv-date">Juillet 2022</span>
-                            </div>
-                            <p class="cv-location">Acta Micro - Bourg-En-Bresse</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Colonne Droite -->
-                <div class="cv-right-column">
-                    
-                    <!-- Compétences Techniques -->
-                    <div class="cv-section">
-                        <h3 class="cv-section-title">💻 Compétences Techniques</h3>
-                        
-                        <div class="skills-category">
-                            <h4 class="skills-level">Langages et frameworks maîtrisés</h4>
-                            <div class="skills-tags">
-                                <span class="skill-tag mastered">HTML</span>
-                                <span class="skill-tag mastered">CSS</span>
-                                <span class="skill-tag mastered">PHP</span>
-                                <span class="skill-tag mastered">C#</span>
-                                <span class="skill-tag mastered">Blazor</span>
-                                <span class="skill-tag mastered">Angular</span>
-                                <span class="skill-tag mastered">MySQL</span>
-                                <span class="skill-tag mastered">PostgreSQL</span>
-                            </div>
-                        </div>
-
-                        <div class="skills-category">
-                            <h4 class="skills-level">Notions / Outils</h4>
-                            <div class="skills-tags">
-                                <span class="skill-tag notion">Lua</span>
-                                <span class="skill-tag notion">JavaScript</span>
-                                <span class="skill-tag notion">TypeScript</span>
-                                <span class="skill-tag notion">Python</span>
-                                <span class="skill-tag notion">Ollama / Cline</span>
-                                <span class="skill-tag notion">GLPI / OCS</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Langues -->
-                    <div class="cv-section">
-                        <h3 class="cv-section-title">🌍 Langues</h3>
-                        
-                        <div class="language-item">
-                            <div class="language-header">
-                                <span class="language-name">Français</span>
-                                <span class="language-level">Courant</span>
-                            </div>
-                            <div class="progress-bar">
-                                <div class="progress-fill" style="width: 100%;"></div>
-                            </div>
-                        </div>
-
-                        <div class="language-item">
-                            <div class="language-header">
-                                <span class="language-name">Anglais</span>
-                                <span class="language-level">B2/C1</span>
-                            </div>
-                            <div class="progress-bar">
-                                <div class="progress-fill" style="width: 85%;"></div>
-                            </div>
-                        </div>
-
-                        <div class="language-item">
-                            <div class="language-header">
-                                <span class="language-name">Allemand</span>
-                                <span class="language-level">A2/B1</span>
-                            </div>
-                            <div class="progress-bar">
-                                <div class="progress-fill" style="width: 50%;"></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Centres d'intérêt -->
-                    <div class="cv-section">
-                        <h3 class="cv-section-title">🎯 Activités et Centres d'intérêt</h3>
-                        
-                        <div class="interest-item">
-                            <span class="interest-icon">💻</span>
-                            <div>
-                                <strong>C# :</strong> Création d'une application web avec Blazor pour un futur projet
-                            </div>
-                        </div>
-
-                        <div class="interest-item">
-                            <span class="interest-icon">🎮</span>
-                            <div>
-                                <strong>Lua :</strong> Apprentissage du langage et création d'un nouveau jeu avec le moteur love2d
-                            </div>
-                        </div>
-
-                        <div class="interest-item">
-                            <span class="interest-icon">🎨</span>
-                            <div>
-                                <strong>Art :</strong> Réalisations d'œuvres avec des bombes de peinture acrylique
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Bouton téléchargement -->
-            <div class="cv-download">
-                <a href="src/files/CV-Marwan-NAZRATI.pdf" download class="btn btn-primary">
-                    📥 Télécharger le CV (PDF)
-                </a>
-            </div>
+        <h3>API &amp; Intégration</h3>
+        <p>Développement et utilisation d'API REST, communication entre applications et services, intégration de données et de fonctionnalités externes.</p>
+      </div>
+      <div class="about-card reveal">
+        <div class="about-card-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
         </div>
-    </section>
-
-    <section id="projects">
-        <h2 class="section-title">Mes projets</h2>
-        <div class="projects-grid">
-            
-            <!-- PROJET 1 -->
-            <div class="project-card" data-project="1">
-                <div class="project-image">
-                    <img src="src/files/Balatro.jpg" alt="Wiki Balatro">
-                </div>
-                <div class="project-content">
-                    <h3 class="project-title">Wiki Balatro</h3>
-                    <p class="project-description">Application permettant de trouver des informations complètes sur le jeu vidéo Balatro.</p>
-                    <div class="project-tags">
-                        <span class="tag">C#</span>
-                        <span class="tag">PostgreSQL</span>
-                        <span class="tag">Blazor</span>
-                        <span class="tag">HTML/CSS</span>
-                    </div>
-                </div>
-            </div>
-    
-            <!-- PROJET 2 -->
-            <div class="project-card" data-project="2">
-                <div class="project-image">
-                    <img src="src/files/MK8D.avif" alt="App Mario Kart">
-                </div>
-                <div class="project-content">
-                    <h3 class="project-title">App Mario Kart</h3>
-                    <p class="project-description">Application interactive conçue pour analyser et optimiser les synergies de statistiques de course.</p>
-                    <div class="project-tags">
-                        <span class="tag">PHP</span>
-                        <span class="tag">JS</span>
-                        <span class="tag">MySQL</span>
-                        <span class="tag">HTML/CSS</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- PROJET 3 (STAGE DEUXIÈME ANNÉE) -->
-            <div class="project-card" data-project="3">
-                <div class="project-image">
-                    <img src="src/files/bailManager.png" alt="Bail Manager">
-                </div>
-                <div class="project-content">
-                    <h3 class="project-title">BailManager</h3>
-                    <p class="project-description">Solution logicielle professionnelle de gestion locative immobilière réalisée en stage de 2ème année.</p>
-                    <div class="project-tags">
-                        <span class="tag">Angular</span>
-                        <span class="tag">C#</span>
-                        <span class="tag">Blazor</span>
-                        <span class="tag">SQL Server</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- PROJET 4 (BLOC 1 - GESTION DU PATRIMOINE) -->
-            <div class="project-card" data-project="4">
-                <div class="project-image">
-                    <img src="src/files/glpi-with-ocs-inventory.jpg" alt="OCS/GLPI">
-                </div>
-                <div class="project-content">
-                    <h3 class="project-title">Gestion de Parc (OCS/GLPI)</h3>
-                    <p class="project-description">Mise en œuvre d'une solution d'inventaire automatisé et d'un centre de services (Bloc 1).</p>
-                    <div class="project-tags">
-                        <span class="tag">GLPI</span>
-                        <span class="tag">OCS Inventory</span>
-                        <span class="tag">Linux</span>
-                        <span class="tag">Debian</span>
-                    </div>
-                </div>
-            </div>
-    
+        <h3>Bases de données</h3>
+        <p>Modélisation et conception de bases de données relationnelles PostgreSQL, MySQL et SQL Server, création et optimisation de requêtes SQL.</p>
+      </div>
+      <div class="about-card reveal">
+        <div class="about-card-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/></svg>
         </div>
-    </section>
-    
-    <!-- MODAL POPUP -->
-    <div id="projectModal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <img id="modalImage" src="" alt="Project Image">
-                <span class="close-modal">&times;</span>
-            </div>
-            <div class="modal-body">
-                <h2 id="modalTitle" class="modal-title"></h2>
-                <p id="modalDescription" class="modal-description"></p>
-                <div id="modalTags" class="modal-tags"></div>
-            </div>
-        </div>
+        <h3>Conteneurisation &amp; LLM Locaux</h3>
+        <p>Déploiement d'environnements avec Docker, prototypage et expérimentation de modèles de langage locaux (Ollama, Cline, LM Studio) pour l'assistance au développement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="skills" id="skills">
+  <div class="container">
+    <h2 class="section-title reveal"><span class="gradient-text">Stack Technique</span></h2>
+    <p class="section-subtitle reveal">Technologies maîtrisées, outils SGBD/LLM et environnements en cours d'apprentissage.</p>
+
+    <h3 class="skills-group-title reveal">Outils &amp; langages maîtrisés</h3>
+    <div class="skills-grid">
+      <div class="skill-item reveal">
+        <i class="devicon-csharp-plain colored" style="font-size:40px"></i>
+        <span>C# / .NET</span>
+      </div>
+      <div class="skill-item reveal">
+        <i class="devicon-blazor-original colored" style="font-size:40px"></i>
+        <span>Blazor</span>
+      </div>
+      <div class="skill-item reveal">
+        <i class="devicon-php-plain colored" style="font-size:40px"></i>
+        <span>PHP</span>
+      </div>
+      <div class="skill-item reveal">
+        <i class="devicon-html5-plain colored" style="font-size:40px"></i>
+        <span>HTML5</span>
+      </div>
+      <div class="skill-item reveal">
+        <i class="devicon-css3-plain colored" style="font-size:40px"></i>
+        <span>CSS3</span>
+      </div>
+      <div class="skill-item reveal">
+        <i class="devicon-javascript-plain colored" style="font-size:40px"></i>
+        <span>JavaScript</span>
+      </div>
+      <div class="skill-item reveal">
+        <i class="devicon-docker-plain colored" style="font-size:40px"></i>
+        <span>Docker</span>
+      </div>
+      <div class="skill-item reveal">
+        <i class="devicon-postgresql-plain colored" style="font-size:40px"></i>
+        <span>PostgreSQL</span>
+      </div>
+      <div class="skill-item reveal">
+        <i class="devicon-mysql-plain colored" style="font-size:40px"></i>
+        <span>MySQL</span>
+      </div>
+      <div class="skill-item reveal">
+        <i class="devicon-microsoftsqlserver-plain colored" style="font-size:40px"></i>
+        <span>SQL Server</span>
+      </div>
+      <div class="skill-item reveal">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--accent-purple)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        <span>WAMP / XAMPP</span>
+      </div>
+      <div class="skill-item reveal">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyan)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z"/><path d="M16 14H8a4 4 0 0 0-4 4v2h16v-2a4 4 0 0 0-4-4z"/></svg>
+        <span>Ollama / LM Studio / Cline</span>
+      </div>
     </div>
 
-    <section id="tableau">
-        <h2 class="section-title">Tableau Synthétique</h2>
-        
-        <div class="tableau-container">
-            <div class="tableau-header">
-                <p style="color: #a0a0a0; text-align: center; margin-bottom: 2rem;">
-                    Tableau de suivi de mes compétences et réalisations (Bloc 1, Bloc 2, Bloc 3)
-                </p>
-                
-                <div class="tableau-download">
-                    <a href="src/files/Tableau synthéthique-Épreuve E5-Nazrati_Marwan.xlsx" download class="btn btn-primary">
-                        📥 Télécharger le tableau synthétique (Excel)
-                    </a>
-                </div>
-            </div>
+    <h3 class="skills-group-title reveal" style="margin-top: 48px;">En cours d'apprentissage &amp; écosystème LLM</h3>
+    <div class="skills-grid">
+      <div class="skill-item reveal">
+        <i class="devicon-typescript-plain colored" style="font-size:40px"></i>
+        <span>TypeScript</span>
+      </div>
+      <div class="skill-item reveal">
+        <i class="devicon-tailwindcss-original colored" style="font-size:40px"></i>
+        <span>Tailwind CSS</span>
+      </div>
+      <div class="skill-item reveal">
+        <i class="devicon-angularjs-plain colored" style="font-size:40px"></i>
+        <span>Angular</span>
+      </div>
+      <div class="skill-item reveal">
+        <i class="devicon-react-original colored" style="font-size:40px"></i>
+        <span>React</span>
+      </div>
+      <div class="skill-item reveal">
+        <i class="devicon-vuejs-plain colored" style="font-size:40px"></i>
+        <span>Vue</span>
+      </div>
+      <div class="skill-item reveal">
+        <i class="devicon-laravel-original colored" style="font-size:40px"></i>
+        <span>Laravel</span>
+      </div>
+      <div class="skill-item reveal">
+        <i class="devicon-symfony-original" style="font-size:40px"></i>
+        <span>Symfony</span>
+      </div>
+      <div class="skill-item reveal">
+        <i class="devicon-lua-plain colored" style="font-size:40px"></i>
+        <span>Lua</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <div class="container">
+    <h2 class="section-title reveal"><span class="gradient-text">Mes Projets</span></h2>
+    <p class="section-subtitle reveal">Applications métier, projets web et réalisations développées en formation, en stage et en autonomie.</p>
+
+    <div class="project-filters reveal">
+      <button class="filter-btn active" data-filter="all">Tous</button>
+      <button class="filter-btn" data-filter="csharp">C# / Blazor</button>
+      <button class="filter-btn" data-filter="web">Web / Full-Stack</button>
+      <button class="filter-btn" data-filter="sql">Bases de données</button>
+    </div>
+
+    <div class="projects-grid">
+
+      <!-- =====================================================================
+           PROJET MIS EN AVANT : ICARE (EN COURS DE DÉVELOPPEMENT)
+           Guide de mise à jour ultérieure :
+           1. Visuel : remplacer le bloc <div class="icare-placeholder-media"> par <img src="assets/screenshots/icare.png" alt="Interface Icare" />
+           2. Dépôt GitHub : décommenter le bloc .project-links ci-dessous et renseigner l'URL du dépôt
+           3. Démo : ajouter un second lien <a href="..."> si une démo en ligne est déployée
+           ===================================================================== -->
+      <div class="project-card reveal feature-card" data-category="csharp web sql">
+        <div class="feature-content">
+          <span class="feature-eyebrow"><span class="dot"></span>En cours de développement</span>
+          <h3>Icare</h3>
+          <p class="feature-tagline">Application ERP &amp; gestion de tickets orientée entreprises et particuliers.</p>
+          <p>
+            Icare est une application de type ERP intégrant une forte dimension de gestion de tickets proche d'un GLPI, destinée aux clients particuliers et surtout aux entreprises. Ce projet illustre directement la conception d'applications métier, la modélisation de bases de données PostgreSQL et la logique de workflow complète entre tickets, devis et factures.
+          </p>
+          <ul class="feature-list">
+            <li>Gestion de tickets : création, suivi, attribution des tâches et clôture</li>
+            <li>Gestion de devis</li>
+            <li>Gestion de factures : création, téléchargement et envoi</li>
+            <li>Attribution et suivi des tâches entre utilisateurs ou équipes</li>
+          </ul>
+          <div class="project-tags">
+            <span>C# / Blazor</span>
+            <span>PostgreSQL</span>
+          </div>
+          <!-- TODO: ajouter le lien du dépôt GitHub d'Icare -->
+          <!-- TODO: ajouter un lien de démo en ligne d'Icare si disponible -->
+          <!--
+          <div class="project-links">
+            <a href="https://github.com/pareidolia/ICARE_REPO" target="_blank" rel="noopener" class="project-link project-link-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              Voir sur GitHub
+            </a>
+          </div>
+          -->
         </div>
-    </section>
-
-    <!-- SECTION VEILLE TECHNOLOGIQUE -->
-    <section id="veille">
-        <h2 class="section-title">Veille Technologique</h2>
-        
-        <div class="experience-item">
-            <div class="experience-header">
-                <div>
-                    <div class="experience-title">L'essor des LLM locaux pour le développement</div>
-                    <div class="experience-company">Sujet d'étude & Expérimentation terrain</div>
-                </div>
-                <span class="experience-date">2025 - 2026</span>
+        <div class="feature-media icare-visual">
+          <!-- TODO: ajouter des captures d'écran d'Icare -->
+          <div class="icare-placeholder-card" role="img" aria-label="Aperçu conceptuel du projet ERP Icare">
+            <div class="icare-placeholder-header">
+              <span class="icare-dot"></span>
+              <span class="icare-dot"></span>
+              <span class="icare-dot"></span>
+              <span class="icare-placeholder-title">ICARE · ERP &amp; TICKETING</span>
             </div>
-            
-            <div class="experience-description">
-                <h3 style="color: #fff; margin-top: 1rem;"> Méthologie de la veille</h3>
-                <p>Suivi proactif et opérationnel de l'évolution des outils de développement à l'aide d'une routine d'information ciblée :</p>
-                <ul style="margin-left: 2rem; margin-bottom: 1rem;">
-                    <li><strong>Veille descendante :</strong> Flux RSS, Reddit (<code>r/LocalLLaMA</code>) et newsletters spécialisées IA.</li>
-                    <li><strong>Veille technologique :</strong> Surveillance des dépôts GitHub *Trending* (outils d'orchestration).</li>
-                    <li><strong>Expérimentation directe :</strong> Tests et benchmarks locaux (Qwen 2.5 Coder, DeepSeek) sur notre plateau technique Angular/Blazor.</li>
-                </ul>
-
-                <h3 style="color: #fff; margin-top: 1rem;">Enjeux des LLM locaux en entreprise</h3>
-                <p>L'utilisation d'IA hébergées en local répond à trois problématiques critiques face aux solutions Cloud (ChatGPT, Claude) :</p>
-                <ul style="margin-left: 2rem; margin-bottom: 1rem;">
-                    <li><strong>Sécurité & RGPD :</strong> Protection de la propriété intellectuelle. Aucun code source ne quitte le réseau local de l'entreprise, éliminant tout risque de fuite ou de réentraînement tiers.</li>
-                    <li><strong>Économie (CapEx vs OpEx) :</strong> Remplacement de la facturation au token (coût opérationnel imprévisible) par un investissement matériel unique (RAM/GPU). Rentabilité maximale sur les gros volumes de code.</li>
-                    <li><strong>Indépendance :</strong> Résilience totale face aux pannes réseau, aux changements de tarifs ou aux modifications arbitraires des modèles éditeurs.</li>
-                </ul>
-
-                <h3 style="color: #fff; margin-top: 1rem;">Briques technologiques clés</h3>
-                <ul style="margin-left: 2rem; margin-bottom: 1rem;">
-                    <li><strong>La quantification (Format GGUF) :</strong> Compression des poids des modèles (ex: de 16-bit à 4-bit) réduisant l'empreinte mémoire de 70% sans perte notable de précision, permettant l'exécution sur des machines standards.</li>
-                    <li><strong>Ollama :</strong> Moteur d'exécution agissant comme un gestionnaire de conteneurs pour IA. Il standardise l'accès aux modèles via une API locale compatible avec les extensions d'IDE.</li>
-                    <li><strong>Agents autonomes (Cline / Continue) :</strong> Passage du simple "chat" à l'action. L'agent analyse l'arborescence, planifie, écrit les fichiers et auto-corrige les erreurs de syntaxe après compilation automatique.</li>
-                </ul>
-
-                <h3 style="color: #fff; margin-top: 1rem;">Conclusion : Le développeur "Orchestrateur"</h3>
-                <p>La maîtrise de l'IA locale devient un exosquelette cognitif pour le développeur SLAM. Le rôle évolue de la simple saisie de code vers l'ingénierie de prompt, la segmentation de problèmes complexes et la validation rigoureuse (tests, sécurité) de briques logicielles générées de manière autonome.</p>
+            <div class="icare-placeholder-body">
+              <div class="icare-module-pill">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                <span>Tickets &amp; Workflow</span>
+              </div>
+              <div class="icare-module-pill">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                <span>Devis &amp; Facturation</span>
+              </div>
+              <div class="icare-module-pill">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <span>Attribution Équipes</span>
+              </div>
             </div>
+          </div>
         </div>
-    </section>
+      </div>
 
-    <section id="epreuve">
-        <h2 class="section-title">Epreuves</h2>
-        
-        <div class="experience-item">
-            <div class="experience-header">
-                <div>
-                    <div class="experience-title">Epreuves E5/E6</div>
-                </div>
-            </div>
-            <div class="experience-description">
-                <br>
-                <h4>Épreuve E5 – Conception et développement d'applications (SLAM)</h4>
-                <br>
-                L'épreuve E5 du BTS SIO SLAM évalue la capacité des candidats à concevoir, développer, tester et déployer des solutions applicatives répondant à des besoins métiers spécifiques, tout en s'assurant de la maintenance corrective et évolutive du code.
-                <br><br>
-                <strong>• Analyse et Conception :</strong> Étudier un cahier des charges, modéliser les données (diagrammes de classes, MCD/MLD) et structurer l'architecture logicielle (Blazor, Angular, ASP.NET Core) de façon modulaire et sécurisée.
-                <br><br>
-                <strong>• Réalisation et Développement :</strong> Écrire un code propre, documenté et performant en exploitant des langages objets (C#) ou serveurs (PHP), et manipuler efficacement les bases de données relationnelles (PostgreSQL, MySQL).
-                <br><br>
-                <strong>• Validation et Déploiement :</strong> Concevoir des plans de tests unitaires et d'intégration, assurer la conformité des livrables et gérer le versioning du code via l'outil Git.
-                <br><br>
-                <hr style="border-color: rgba(255,255,255,0.1); margin: 1.5rem 0;">
-                <h4>Épreuve E6 – Cybersécurité des services informatiques</h4>
-                <br>
-                L'épreuve E6 valide les compétences transversales liées à la sécurisation des infrastructures, des configurations et du code source, ainsi que la conformité juridique (RGPD) et la protection du patrimoine applicatif de l'organisation.
-                <br><br>
-                <strong>• Protection des données et conformité :</strong> Maîtriser les enjeux de souveraineté numérique, appliquer les directives du RGPD et veiller à ce qu'aucune faille logique ne vienne compromettre la confidentialité des clients (ex: choix de l'isolation par LLM locaux).
-                <br><br>
-                <strong>• Gestion des vulnérabilités :</strong> Sécuriser les applications contre les attaques courantes (injections SQL, XSS), auditer la configuration des infrastructures de gestion (comme OCS/GLPI) et configurer les droits d'accès au système d'information.
-            </div>
+      <!-- =====================================================================
+           PROJET MIS EN AVANT : VALORANT TRACKER (EN COURS DE DÉVELOPPEMENT)
+           Guide de mise à jour ultérieure :
+           1. Visuel : remplacer le bloc <div class="valorant-placeholder-card"> par <img src="src/files/valorant-tracker.png" alt="Interface Valorant Tracker WPF" />
+           2. Dépôt GitHub : décommenter le bloc .project-links ci-dessous et renseigner l'URL du dépôt
+           3. Démo / Releases : ajouter un lien vers les releases GitHub si un binaire est publié
+           ===================================================================== -->
+      <div class="project-card reveal feature-card" data-category="csharp">
+        <div class="feature-content">
+          <span class="feature-eyebrow"><span class="dot"></span>En cours de développement</span>
+          <h3>Valorant Tracker</h3>
+          <p class="feature-tagline">Alternative légère à Overwolf en C# / .NET (WPF &amp; XAML).</p>
+          <p>
+            Application desktop dédiée au suivi de performances et de statistiques sur Valorant, conçue comme une alternative plus légère aux trackers reposant sur Overwolf, souvent gourmands en mémoire vive. Développée en C# / .NET avec une interface XAML sous WPF pour privilégier la réactivité et la maîtrise des ressources système.
+          </p>
+          <ul class="feature-list">
+            <li>Interface bureau native en WPF / XAML pensée pour limiter l'empreinte mémoire</li>
+            <li>Démarche axée légèreté et réactivité face à la surcharge RAM d'Overwolf</li>
+            <li>Architecture modulaire en C# / .NET pour le suivi des données et statistiques</li>
+          </ul>
+          <div class="project-tags">
+            <span>C# / .NET</span>
+            <span>WPF</span>
+            <span>XAML</span>
+            <span>Valorant API</span>
+          </div>
+          <!-- TODO: ajouter le lien du dépôt GitHub de Valorant Tracker -->
+          <!-- TODO: ajouter un lien de démo ou de release si disponible -->
+          <!--
+          <div class="project-links">
+            <a href="https://github.com/pareidolia/VALORANT_TRACKER_REPO" target="_blank" rel="noopener" class="project-link project-link-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              Voir sur GitHub
+            </a>
+          </div>
+          -->
         </div>
-    </section>
-
-    <section id="contact" style="text-align: center;">
-        <h2 class="section-title">Restons en contact</h2>
-        <p style="color: #a0a0a0; margin-bottom: 2rem; font-size: 1.1rem;">
-            N'hésitez pas à me contacter pour discuter de projets ou d'opportunités
-        </p>
-        <div class="cta-buttons">
-            <a href="https://github.com/pareidolia" target="_blank" class="btn btn-secondary">GitHub</a>
+        <div class="feature-media icare-visual">
+          <!-- TODO: ajouter des captures d'écran de Valorant Tracker -->
+          <div class="icare-placeholder-card" role="img" aria-label="Aperçu conceptuel du projet Valorant Tracker en C# .NET WPF et XAML">
+            <div class="icare-placeholder-header">
+              <span class="icare-dot"></span>
+              <span class="icare-dot"></span>
+              <span class="icare-dot"></span>
+              <span class="icare-placeholder-title">VALORANT TRACKER · WPF &amp; XAML</span>
+            </div>
+            <div class="icare-placeholder-body">
+              <div class="icare-module-pill">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                <span>Client Bureau WPF / XAML</span>
+              </div>
+              <div class="icare-module-pill">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                <span>Suivi &amp; Statistiques Matchs</span>
+              </div>
+              <div class="icare-module-pill">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                <span>Empreinte RAM Maîtrisée</span>
+              </div>
+            </div>
+          </div>
         </div>
-    </section>
+      </div>
 
-    <footer>
-        <p>© 2026 Nazrati Marwan. Tous droits réservés.</p>
-    </footer>
+      <!-- PROJET 2 : BAILMANAGER (STAGE 2026) -->
+      <div class="project-card reveal" data-category="csharp web sql">
+        <div class="project-media">
+          <img src="src/files/bailManager.png" alt="Interface de gestion locative BailManager" loading="lazy" />
+        </div>
+        <div class="project-info">
+          <h3>BailManager</h3>
+          <p>
+            Solution logicielle professionnelle de gestion locative immobilière conçue durant mon stage chez Alchiweb. Automatisation du suivi des baux commerciaux et d'habitation, gestion des locataires, génération dynamique des quittances PDF et pointage financier des paiements via un frontend Angular connecté à des APIs C# / Blazor.
+          </p>
+          <div class="project-tags">
+            <span>Angular</span>
+            <span>C# / Blazor</span>
+            <span>API REST</span>
+            <span>SQL Server</span>
+          </div>
+          <!-- TODO: Vérifier si un dépôt GitHub public ou une démo existe pour BailManager (projet d'entreprise Alchiweb) -->
+        </div>
+      </div>
 
-    <script src="src/js/script.js"></script>
+      <!-- PROJET 3 : WIKI BALATRO (STAGE 2025) -->
+      <div class="project-card reveal" data-category="csharp web sql">
+        <div class="project-media">
+          <img src="src/files/Balatro.jpg" alt="Application web d'encyclopédie interactive Wiki Balatro" loading="lazy" />
+        </div>
+        <div class="project-info">
+          <h3>Wiki Balatro</h3>
+          <p>
+            Application web d'encyclopédie interactive dédiée au jeu vidéo Balatro. Permet d'explorer les cartes, jokers et stratégies via une interface réactive développée avec C# / Blazor, appuyée sur une base de données relationnelle PostgreSQL modélisée pour structurer l'ensemble des données du jeu.
+          </p>
+          <div class="project-tags">
+            <span>C#</span>
+            <span>Blazor</span>
+            <span>PostgreSQL</span>
+            <span>HTML / CSS</span>
+          </div>
+          <div class="project-links">
+            <!-- TODO: Remplacer l'URL générique par le lien exact du dépôt Wiki Balatro sur github.com/pareidolia si public -->
+            <a href="https://github.com/pareidolia/BalatroWikiApp" target="_blank" rel="noopener" class="project-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJET 4 : APP MARIO KART -->
+      <div class="project-card reveal" data-category="web sql">
+        <div class="project-media">
+          <img src="src/files/MK8D.avif" alt="Application interactive d'optimisation Mario Kart 8 Deluxe" loading="lazy" />
+        </div>
+        <div class="project-info">
+          <h3>App Mario Kart</h3>
+          <p>
+            Application web interactive permettant de composer et comparer des configurations de pilotes, véhicules, roues et planeurs dans Mario Kart 8 Deluxe. Calcule automatiquement les synergies de statistiques (vitesse, accélération, maniabilité) afin d'optimiser chaque combinaison.
+          </p>
+          <div class="project-tags">
+            <span>PHP</span>
+            <span>JavaScript</span>
+            <span>MySQL</span>
+            <span>HTML / CSS</span>
+          </div>
+          <div class="project-links">
+            <!-- TODO: Remplacer l'URL générique par le lien exact du dépôt App Mario Kart sur github.com/pareidolia -->
+            <a href="https://github.com/pareidolia/AppMarioKart" target="_blank" rel="noopener" class="project-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJET 5 : SMASH TIMING -->
+      <div class="project-card reveal" data-category="csharp">
+        <div class="project-media">
+          <img src="src/files/ssbu.jpg" alt="Aperçu du projet Smash Timing sur Super Smash Bros. Ultimate" loading="lazy" />
+        </div>
+        <div class="project-info">
+          <h3>Smash Timing</h3>
+          <p>
+            Application développée en C# / .NET autour de l'entraînement et de la précision de timing sur Super Smash Bros. Ultimate. Conçue pour structurer le travail d'exécution et d'analyse avec une architecture claire et maintenable.
+          </p>
+          <div class="project-tags">
+            <span>C#</span>
+            <span>.NET</span>
+          </div>
+          <div class="project-links">
+            <!-- TODO: Remplacer l'URL générique par le lien exact du dépôt Smash Timing sur github.com/pareidolia -->
+            <a href="https://github.com/pareidolia/SmashTiming" target="_blank" rel="noopener" class="project-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="contact" id="contact">
+  <div class="container">
+    <h2 class="section-title reveal"><span class="gradient-text">Me Contacter</span></h2>
+    <div class="contact-grid">
+      <div class="contact-card reveal">
+        <div class="contact-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.369a19.791 19.791 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.617-1.25.077.077 0 00-.079-.037A19.736 19.736 0 003.677 4.369a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 00-.041-.106 13.107 13.107 0 01-1.872-.892.077.077 0 01-.008-.128 10.2 10.2 0 00.372-.292.074.074 0 01.077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.01c.12.098.246.198.373.292a.077.077 0 01-.006.127 12.299 12.299 0 01-1.873.892.077.077 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.839 19.839 0 006.002-3.03.077.077 0 00.032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.03zM8.02 15.33c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.42 0 1.332-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.42 0 1.332-.946 2.418-2.157 2.418z"/></svg>
+        </div>
+        <h3>Discord</h3>
+        <span class="username">virrae</span>
+        <div class="contact-actions">
+          <button class="contact-btn" id="copy-username" onclick="copyUsername()">Copier</button>
+        </div>
+      </div>
+
+      <div class="contact-card reveal">
+        <div class="contact-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+        </div>
+        <h3>GitHub</h3>
+        <span class="username">pareidolia</span>
+        <a href="https://github.com/pareidolia" target="_blank" rel="noopener" class="contact-btn">Voir le profil</a>
+      </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+      <p>&copy; 2026 virrae. Tous droits réservés.</p>
+      <div class="footer-links">
+        <a href="#about">Domaines</a>
+        <a href="#skills">Compétences</a>
+        <a href="#projects">Projets</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Username copié !</div>
+
+<script src="src/js/script.js"></script>
 </body>
 </html>

@@ -1,153 +1,241 @@
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-            target.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
-        }
-    });
+document.addEventListener("DOMContentLoaded", () => {
+  initParticles();
+  initTypingEffect();
+  initScrollReveal();
+  initNavbar();
+  initProjectFilters();
 });
 
-const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-};
+function initParticles() {
+  const canvas = document.getElementById("particles-canvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  let particles = [];
+  let animId;
 
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.style.opacity = '1';
-            entry.target.style.transform = 'translateY(0)';
-        }
-    });
-}, observerOptions);
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener("resize", resize);
 
-document.querySelectorAll('section').forEach(section => {
-    section.style.opacity = '0';
-    section.style.transform = 'translateY(30px)';
-    section.style.transition = 'all 0.6s ease-out';
-    observer.observe(section);
-});
-
-// ========================================
-// SYSTÈME DE MODAL POUR LES PROJETS
-// ========================================
-
-const projectsData = {
-    1: {
-        title: "Wiki Balatro",
-        image: "src/files/Balatro.jpg",
-        description: "Application web complète permettant de consulter toutes les informations sur le jeu de cartes roguelike Balatro. Cette application offre une interface intuitive pour explorer les différentes cartes, jokers, et stratégies du jeu. Développée avec Blazor pour une expérience utilisateur réactive et moderne, elle utilise PostgreSQL pour stocker et gérer efficacement toutes les données du jeu.",
-        tags: ["C#", "PostgreSQL", "Blazor", "ASP.NET Core"]
-    },
-    2: {
-        title: "App Mario Kart",
-        image: "src/files/MK8D.avif",
-        description: "Application interactive dédiée aux fans de Mario Kart permettant de créer et tester différentes combinaisons de personnages, karts, pneus et parapentes. L'application calcule automatiquement les statistiques finales (vitesse, accélération, maniabilité) pour aider les joueurs à optimiser leurs configurations. Interface développée en PHP avec une gestion dynamique en JavaScript pour une expérience fluide.",
-        tags: ["PHP", "JavaScript", "MySQL", "HTML/CSS"]
-    },
-    3: {
-        title: "BailManager",
-        image: "src/files/bailManager.png",
-        description: "Solution logicielle complète de gestion locative immobilière professionnelle conçue durant mon stage de deuxième année chez Alchiweb.fr. L'application automatise le suivi complet des baux d'habitation, l'enregistrement des coordonnées des locataires, la génération dynamique des quittances de loyer au format PDF et le pointage financier des paiements reçus. L'architecture repose sur un frontend Angular moderne interconnecté à des APIs backend résilientes en C# / ASP.NET Core.",
-        tags: ["Angular", "C#", "Blazor", "SQL Server", "Stage"]
-    },
-    4: {
-        title: "Gestion de Parc (OCS / GLPI)",
-        image: "src/files/glpi-with-ocs-inventory.jpg",
-        description: "Projet d'infrastructure structurant réalisé dans le cadre des compétences du Bloc 1 (Gérer le patrimoine informatique). Déploiement et configuration d'un serveur de gestion d'actifs GLPI synchronisé nativement avec une solution d'inventaire automatisé OCS Inventory. Ce projet inclut le packaging et le déploiement silencieux d'agents d'inventaire sur les postes du parc, l'écriture de règles d'import, l'organisation du catalogue de services (Helpdesk/Ticketing) et le suivi rigoureux du cycle de vie des licences logicielles.",
-        tags: ["GLPI", "OCS Inventory", "Linux", "Gestion de Parc", "Bloc 1"]
+  class Particle {
+    constructor() {
+      this.reset();
     }
-};
+    reset() {
+      this.x = Math.random() * canvas.width;
+      this.y = Math.random() * canvas.height;
+      this.size = Math.random() * 2 + 0.5;
+      this.speedX = (Math.random() - 0.5) * 0.4;
+      this.speedY = (Math.random() - 0.5) * 0.4;
+      this.opacity = Math.random() * 0.5 + 0.1;
+    }
+    update() {
+      this.x += this.speedX;
+      this.y += this.speedY;
+      if (
+        this.x < 0 ||
+        this.x > canvas.width ||
+        this.y < 0 ||
+        this.y > canvas.height
+      ) {
+        this.reset();
+      }
+    }
+    draw() {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(139, 92, 246, ${this.opacity})`;
+      ctx.fill();
+    }
+  }
 
-const modal = document.getElementById('projectModal');
-const modalImage = document.getElementById('modalImage');
-const modalTitle = document.getElementById('modalTitle');
-const modalDescription = document.getElementById('modalDescription');
-const modalTags = document.getElementById('modalTags');
-const closeBtn = document.querySelector('.close-modal');
+  const count = Math.min(80, Math.floor(window.innerWidth / 15));
+  for (let i = 0; i < count; i++) {
+    particles.push(new Particle());
+  }
 
-function openModal(projectId) {
-    const project = projectsData[projectId];
-    if (!project) return;
-
-    modalTitle.textContent = project.title;
-    modalDescription.textContent = project.description;
-    
-    // Gérer l'image (vraie image ou emoji)
-    if (
-        project.image.endsWith('.jpg') ||
-        project.image.endsWith('.png') ||
-        project.image.endsWith('.avif') ||
-        project.image.endsWith('.webp') ||
-        project.image.startsWith('http') ||
-        project.image.startsWith('src/')
-    ) {
-        modalImage.src = project.image;
-        modalImage.style.display = 'block';
-        
-        // Restaurer le header par défaut si modifié par un emoji précédemment
-        const existingHeader = document.querySelector('.modal-header');
-        if (existingHeader.querySelector('.emoji-fallback')) {
-            existingHeader.innerHTML = `
-                <img id="modalImage" src="${project.image}" alt="Project Image" style="display:block;">
-                <span class="close-modal">&times;</span>
-            `;
-            // Ré-assigner l'événement de fermeture car l'élément HTML a été écrasé
-            document.querySelector('.close-modal').onclick = closeModal;
+  function drawLines() {
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 120) {
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.strokeStyle = `rgba(139, 92, 246, ${0.08 * (1 - dist / 120)})`;
+          ctx.lineWidth = 0.5;
+          ctx.stroke();
         }
+      }
+    }
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach((p) => {
+      p.update();
+      p.draw();
+    });
+    drawLines();
+    animId = requestAnimationFrame(animate);
+  }
+  animate();
+
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (entry.isIntersecting) {
+        if (!animId) animate();
+      } else {
+        cancelAnimationFrame(animId);
+        animId = null;
+      }
+    },
+    { threshold: 0.1 }
+  );
+  const heroSection = document.querySelector(".hero");
+  if (heroSection) observer.observe(heroSection);
+}
+
+function initTypingEffect() {
+  const el = document.getElementById("typing-text");
+  if (!el) return;
+
+  const phrases = [
+    "Développeur Web & Applications",
+    "C# • .NET • Blazor • PostgreSQL",
+    "Développement Full-Stack & API REST",
+    "Apprenti IT Business Analyst & Interfaces at SOGEFI Group",
+  ];
+
+  let phraseIdx = 0;
+  let charIdx = 0;
+  let isDeleting = false;
+
+  function type() {
+    const current = phrases[phraseIdx];
+    if (isDeleting) {
+      el.textContent = current.substring(0, charIdx--);
+      if (charIdx < 0) {
+        isDeleting = false;
+        phraseIdx = (phraseIdx + 1) % phrases.length;
+      }
+      setTimeout(type, 30);
     } else {
-        // Cas emoji pour BailManager et GLPI
-        modalImage.style.display = 'none';
-        document.querySelector('.modal-header').innerHTML = `
-            <div class="emoji-fallback" style="display: flex; align-items: center; justify-content: center; height: 300px; font-size: 8rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
-                ${project.image}
-            </div>
-            <span class="close-modal">&times;</span>
-        `;
-        document.querySelector('.close-modal').onclick = closeModal;
+      el.textContent = current.substring(0, charIdx++);
+      if (charIdx > current.length) {
+        isDeleting = true;
+        setTimeout(type, 2000);
+      } else {
+        setTimeout(type, 70);
+      }
     }
-    
-    modalTags.innerHTML = '';
-    project.tags.forEach(tag => {
-        const tagElement = document.createElement('span');
-        tagElement.className = 'tag';
-        tagElement.textContent = tag;
-        modalTags.appendChild(tagElement);
+  }
+  type();
+}
+
+function initScrollReveal() {
+  const reveals = document.querySelectorAll(".reveal");
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add("visible"), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
+  );
+
+  reveals.forEach((el) => observer.observe(el));
+}
+
+function initNavbar() {
+  const navbar = document.getElementById("navbar");
+  const toggle = document.getElementById("nav-toggle");
+  const links = document.getElementById("nav-links");
+  const navAnchors = links.querySelectorAll("a");
+
+  window.addEventListener("scroll", () => {
+    navbar.classList.toggle("scrolled", window.scrollY > 60);
+    updateActiveLink();
+  });
+
+  toggle.addEventListener("click", () => {
+    toggle.classList.toggle("active");
+    links.classList.toggle("open");
+  });
+
+  navAnchors.forEach((a) => {
+    a.addEventListener("click", () => {
+      toggle.classList.remove("active");
+      links.classList.remove("open");
     });
-    
-    modal.style.display = 'block';
-    document.body.style.overflow = 'hidden';
-}
+  });
 
-function closeModal() {
-    modal.style.display = 'none';
-    document.body.style.overflow = 'auto';
-}
+  function updateActiveLink() {
+    const sections = Array.from(document.querySelectorAll("section[id]"));
+    const scrollPos = window.scrollY + window.innerHeight * 0.35;
+    const nearBottom =
+      window.innerHeight + window.scrollY >=
+      document.documentElement.scrollHeight - 40;
 
-document.querySelectorAll('.project-card[data-project]').forEach(card => {
-    card.addEventListener('click', function() {
-        const projectId = this.getAttribute('data-project');
-        openModal(projectId);
+    let current = sections[0]?.id || "";
+
+    if (nearBottom && sections.length > 0) {
+      current = sections[sections.length - 1].id;
+    } else {
+      sections.forEach((s) => {
+        if (scrollPos >= s.offsetTop) {
+          current = s.id;
+        }
+      });
+    }
+
+    navAnchors.forEach((a) => {
+      a.classList.toggle("active", a.getAttribute("href") === `#${current}`);
     });
-    card.style.cursor = 'pointer';
-});
-
-if (closeBtn) closeBtn.onclick = closeModal;
-
-window.onclick = function(event) {
-    if (event.target === modal) {
-        closeModal();
-    }
+  }
+  updateActiveLink();
 }
 
-document.addEventListener('keydown', function(event) {
-    if (event.key === 'Escape' && modal.style.display === 'block') {
-        closeModal();
-    }
-});
+function initProjectFilters() {
+  const btns = document.querySelectorAll(".filter-btn");
+  const cards = document.querySelectorAll(".project-card");
 
-console.log('✅ Système de modal pour projets mis à jour (4 projets actifs)!');
+  btns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      btns.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      const filter = btn.dataset.filter;
+      cards.forEach((card) => {
+        const categories = (card.dataset.category || "").split(" ");
+        if (filter === "all" || categories.includes(filter)) {
+          card.classList.remove("hidden");
+          card.style.animation = "fadeIn 0.4s ease forwards";
+        } else {
+          card.classList.add("hidden");
+        }
+      });
+    });
+  });
+}
+
+function copyUsername() {
+  navigator.clipboard.writeText("virrae").then(() => {
+    const toast = document.getElementById("toast");
+    toast.classList.add("show");
+    setTimeout(() => toast.classList.remove("show"), 2500);
+  });
+}
+
+const style = document.createElement("style");
+style.textContent =
+  "@keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }";
+document.head.appendChild(style);
